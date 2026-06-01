@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zhuocheng Yan — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Particle canvas background -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Aurora gradient background -->
+  <div class="aurora-bg">
+    <div class="aurora-blob aurora-blob-1"></div>
+    <div class="aurora-blob aurora-blob-2"></div>
+    <div class="aurora-blob aurora-blob-3"></div>
+  </div>
+
+  <!-- Page loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+      <div class="loader-ring"></div>
+      <span class="loader-logo">ZY</span>
+      <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Cursor follower (desktop only) -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Noise grain overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- Cursor spotlight -->
+  <div class="cursor-spotlight" id="cursorSpotlight"></div>
+
+  <!-- Cursor trail -->
+
+
+  <nav class="nav" id="mainNav">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">ZY</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="active">关于我</a></li>
+        <li><a href="#works">精选作品</a></li>
+        <li><a href="#projects">项目实践</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-gradient"></div>
+      <div class="hero-grid-lines"></div>
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-greeting reveal" data-reveal="fade-down">INDUSTRIAL DESIGN PORTFOLIO</p>
+      <h1 class="reveal" data-reveal="fade-up" data-delay="100">Zhuocheng Yan<br>颜卓骋</h1>
+      <p class="hero-subtitle reveal" data-reveal="fade-up" data-delay="200">工业设计师 / CMF设计师 / UI设计师 / AIGC设计师</p>
+      <p class="hero-desc reveal" data-reveal="fade-up" data-delay="300">以用户为核心，以设计为驱动，用系统思维连接产品与用户。兼具设计思维与工程逻辑，在可行性与美观之间寻求最佳平衡。</p>
+      <div class="hero-buttons reveal" data-reveal="fade-up" data-delay="400">
+        <a href="#works" class="btn btn-primary"><span>查看作品</span></a>
+        <a href="#about" class="btn btn-outline"><span>了解更多</span></a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>向下滚动</span>
+    </div>
+  </section>
+
+  <!-- Section divider -->
+  <div class="section-divider">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,60 C300,120 900,0 1200,60 L1200,120 L0,120 Z" fill="var(--color-bg)"/></svg>
+  </div>
+
+  <!-- About -->
+  <section class="section about-section" id="about">
+    <div class="about-page">
+      <div class="section-header reveal" data-reveal="fade-up">
+        <h2>关于我</h2>
+        <p>工业设计硕士 · 用户驱动的设计思维</p>
+      </div>
+
+      <div class="about-intro">
+        <div class="about-avatar reveal" data-reveal="fade-right">
+          <img src="images/个人照片.png" alt="颜卓骋个人照片" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
+        </div>
+
+        <div class="about-info reveal" data-reveal="fade-left">
+          <h1>Zhuocheng Yan<br><span style="font-size:1.5rem;">颜卓骋</span></h1>
+          <p class="role">工业设计师 / CMF设计师 / UI设计师 / AIGC设计师</p>
+          <p class="bio">以用户为核心，以设计为驱动，用系统思维连接产品与用户。兼具设计思维与工程逻辑，在可行性与美观之间寻求最佳平衡。善于调研、分析与洞察，以真实需求为起点，驱动产品创新与优化。</p>
+          <div class="about-meta">
+            <span>📍 籍贯：重庆</span>
+            <span>🎂 2002年4月</span>
+            <span>📧 18723777508y@gmail.com</span>
+            <span>📱 18723777508</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-section">
+        <h2 class="reveal" data-reveal="fade-up">教育背景</h2>
+        <div class="edu-item reveal" data-reveal="fade-up" data-delay="100">
+          <p class="period">2024.09 - 至今</p>
+          <h3>硕士 · 工业设计工程</h3>
+          <p class="school">武汉工程大学</p>
+          <p class="gpa">GPA: 3.7 / 4.0 (87.3 / 100)</p>
+          <p class="courses">主修课程：用户研究、设计心理学、智能产品与装备设计、人机工程、交互设计研究、产品结构设计、设计形态学、语言与程序设计等</p>
+        </div>
+        <div class="edu-item reveal" data-reveal="fade-up" data-delay="200">
+          <p class="period">2020.09 - 2024.06</p>
+          <h3>本科 · 工业设计</h3>
+          <p class="school">武汉工程大学</p>
+        </div>
+      </div>
+
+      <div class="advantages-section">
+        <h2 class="reveal" data-reveal="fade-up">个人优势</h2>
+        <div class="advantages-grid">
+          <div class="adv-card reveal-card" data-tilt>
+            <div class="adv-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>工业设计工程背景</h3>
+            <p>本科与硕士均就读于工业设计专业，兼具设计思维与工程逻辑。熟悉产品结构、材料工艺与制造流程，能够在创意表达与工程可行性之间寻求最佳平衡，确保设计方案可落地、可量产。</p>
+          </div>
+          <div class="adv-card reveal-card" data-tilt>
+            <div class="adv-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>用户研究与洞察</h3>
+            <p>系统学习过用户研究方法论，擅长通过访谈、问卷、行为观察等方式获取真实需求。善于从数据中提炼洞察，以用户为中心驱动产品创新与体验优化，让设计决策有据可依。</p>
+          </div>
+          <div class="adv-card reveal-card" data-tilt>
+            <div class="adv-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h3>跨学科协作与项目管理</h3>
+            <p>多次参与跨专业团队协作项目，具备良好的沟通协调能力。能够从业务目标出发梳理流程与信息架构，统筹设计、开发、市场多方资源，推动产品从概念到落地的高效协同。</p>
+          </div>
+          <div class="adv-card reveal-card" data-tilt>
+            <div class="adv-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.58-3.25 3.93L12 22"/><path d="M12 2a4 4 0 0 0-4 4c0 1.95 1.4 3.58 3.25 3.93"/><path d="M8.56 13a8 8 0 0 0-2.3 3.08"/><path d="M15.44 13a8 8 0 0 1 2.3 3.08"/></svg>
+            </div>
+            <h3>AIGC工作流实践</h3>
+            <p>深度实践ComfyUI、Midjourney、Stable Diffusion等AIGC工具，掌握从Prompt设计、LoRA训练到ControlNet精调的完整工作流。将AI融入概念生成、方案渲染、CMF探索等环节，显著提升设计效率与表达力。</p>
+          </div>
+          <div class="adv-card reveal-card" data-tilt>
+            <div class="adv-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </div>
+            <h3>全链路设计能力</h3>
+            <p>覆盖从用户调研、竞品分析、概念草图到三维建模、渲染表现、原型演示的全流程设计能力。熟练运用Figma、Rhino、KeyShot、Blender等工具，能够独立完成从0到1的产品设计输出。</p>
+          </div>
+          <div class="adv-card reveal-card" data-tilt>
+            <div class="adv-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </div>
+            <h3>持续学习与创新意识</h3>
+            <p>关注设计前沿趋势与新兴技术，保持对AI、交互、CMF等领域的持续探索。硕士期间积极参与竞赛与课题研究，曾获红点设计奖、大学生工业设计大赛等多项荣誉，具备较强的自驱力与学习能力。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="skills-section">
+        <h2 class="reveal" data-reveal="fade-up">专业技能</h2>
+        <div class="skills-list">
+          <span class="skill-tag reveal-card">Figma</span>
+          <span class="skill-tag reveal-card">Rhino</span>
+          <span class="skill-tag reveal-card">AutoCAD</span>
+          <span class="skill-tag reveal-card">CREO</span>
+          <span class="skill-tag reveal-card">KeyShot</span>
+          <span class="skill-tag reveal-card">PowerPoint</span>
+          <span class="skill-tag reveal-card">ComfyUI</span>
+          <span class="skill-tag reveal-card">Midjourney</span>
+          <span class="skill-tag reveal-card">Claude Code</span>
+        </div>
+        <div class="skills-marquee">
+          <div class="marquee-track">
+            <span class="marquee-item">Figma</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Rhino</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">AutoCAD</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">CREO</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">KeyShot</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">PowerPoint</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">ComfyUI</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Midjourney</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Claude Code</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Figma</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Rhino</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">AutoCAD</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">CREO</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">KeyShot</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">PowerPoint</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">ComfyUI</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Midjourney</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Claude Code</span>
+            <span class="marquee-dot"></span>
+          </div>
+          <div class="marquee-track marquee-reverse">
+            <span class="marquee-item">SolidWorks</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Blender</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Photoshop</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Illustrator</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">After Effects</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Stable Diffusion</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">ControlNet</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">LoRA Training</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">SolidWorks</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Blender</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Photoshop</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Illustrator</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">After Effects</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Stable Diffusion</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">ControlNet</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">LoRA Training</span>
+            <span class="marquee-dot"></span>
+          </div>
+          <div class="marquee-track">
+            <span class="marquee-item">用户研究</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">交互设计</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">产品建模</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">渲染表现</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">CMF设计</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">设计思维</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">原型制作</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">版式设计</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">用户研究</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">交互设计</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">产品建模</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">渲染表现</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">CMF设计</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">设计思维</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">原型制作</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">版式设计</span>
+            <span class="marquee-dot"></span>
+          </div>
+          <div class="marquee-track marquee-reverse marquee-slow">
+            <span class="marquee-item">Prompt Engineering</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">ChatGPT</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Notion</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Miro</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Spline 3D</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Gravity Sketch</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Prompt Engineering</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">ChatGPT</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Notion</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Miro</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Spline 3D</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Gravity Sketch</span>
+            <span class="marquee-dot"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section divider -->
+  <div class="section-divider">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0 C400,100 800,20 1200,80 L1200,120 L0,120 Z" fill="var(--color-surface)"/></svg>
+  </div>
+
+  <!-- Works -->
+  <section class="section works-section" id="works">
+    <div class="section-header reveal" data-reveal="fade-up">
+      <h2>精选作品</h2>
+      <p>工业设计 · 产品设计 · AIGC创作</p>
+    </div>
+
+    <div class="works-gallery">
+      <!-- 情感交互打卡机器人 -->
+      <div class="work-project reveal" data-reveal="fade-up">
+        <div class="work-project-header">
+          <img class="work-cover" src="images/情感交互打卡机器人/1.jpg" alt="情感交互打卡机器人">
+          <div class="work-cover-overlay">
+            <h3 class="work-project-title">情感交互打卡机器人</h3>
+            <p class="work-project-desc">情感化交互设计 · 智能打卡体验 · 人机交互研究</p>
+            <svg class="work-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="work-images">
+          <img src="images/情感交互打卡机器人/1.jpg" alt="情感交互打卡机器人">
+          <img src="images/情感交互打卡机器人/2.png" alt="情感交互打卡机器人">
+          <img src="images/情感交互打卡机器人/3.png" alt="情感交互打卡机器人">
+          <img src="images/情感交互打卡机器人/4.png" alt="情感交互打卡机器人">
+          <img src="images/情感交互打卡机器人/5.png" alt="情感交互打卡机器人">
+          <img src="images/情感交互打卡机器人/6.png" alt="情感交互打卡机器人">
+          <img src="images/情感交互打卡机器人/7.png" alt="情感交互打卡机器人">
+          <img src="images/情感交互打卡机器人/8.png" alt="情感交互打卡机器人">
+          <img src="images/情感交互打卡机器人/9.png" alt="情感交互打卡机器人">
+        </div>
+      </div>
+
+      <!-- 智能野外拍摄平台设计 -->
+      <div class="work-project reveal" data-reveal="fade-up">
+        <div class="work-project-header">
+          <img class="work-cover" src="images/智能野外拍摄平台设计/1.jpg" alt="智能野外拍摄平台设计">
+          <div class="work-cover-overlay">
+            <h3 class="work-project-title">智能野外拍摄平台设计</h3>
+            <p class="work-project-desc">野外拍摄场景调研 · 智能控制 · 结构设计与原型优化</p>
+            <svg class="work-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="work-images">
+          <img src="images/智能野外拍摄平台设计/1.jpg" alt="智能野外拍摄平台设计">
+          <img src="images/智能野外拍摄平台设计/2.png" alt="智能野外拍摄平台设计">
+          <img src="images/智能野外拍摄平台设计/3.png" alt="智能野外拍摄平台设计">
+          <img src="images/智能野外拍摄平台设计/4.png" alt="智能野外拍摄平台设计">
+          <img src="images/智能野外拍摄平台设计/5.png" alt="智能野外拍摄平台设计">
+          <img src="images/智能野外拍摄平台设计/6.jpg" alt="智能野外拍摄平台设计">
+          <img src="images/智能野外拍摄平台设计/7.png" alt="智能野外拍摄平台设计">
+          <img src="images/智能野外拍摄平台设计/8.png" alt="智能野外拍摄平台设计">
+        </div>
+      </div>
+
+      <!-- 不倒翁灯具 -->
+      <div class="work-project reveal" data-reveal="fade-up">
+        <div class="work-project-header">
+          <img class="work-cover" src="images/不倒翁灯具/1.jpg" alt="不倒翁灯具">
+          <div class="work-cover-overlay">
+            <h3 class="work-project-title">不倒翁灯具</h3>
+            <p class="work-project-desc">趣味交互设计 · 不倒翁结构与灯光结合 · 产品造型设计</p>
+            <svg class="work-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="work-images">
+          <img src="images/不倒翁灯具/1.jpg" alt="不倒翁灯具">
+          <img src="images/不倒翁灯具/2.jpg" alt="不倒翁灯具">
+          <img src="images/不倒翁灯具/3.png" alt="不倒翁灯具">
+          <img src="images/不倒翁灯具/4.jpg" alt="不倒翁灯具">
+          <img src="images/不倒翁灯具/5.png" alt="不倒翁灯具">
+          <img src="images/不倒翁灯具/6.jpg" alt="不倒翁灯具">
+        </div>
+      </div>
+
+      <!-- AIGC工作流 -->
+      <div class="work-project reveal" data-reveal="fade-up">
+        <div class="work-project-header">
+          <img class="work-cover" src="images/AIGC工作流/1.jpg" alt="AIGC工作流">
+          <div class="work-cover-overlay">
+            <h3 class="work-project-title">AIGC工作流</h3>
+            <p class="work-project-desc">AIGC工具在设计全流程中的应用 · 概念生成到方案表达 · 提升设计效率</p>
+            <svg class="work-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="work-images">
+          <img src="images/AIGC工作流/1.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/2.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/3.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/4.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/5.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/6.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/7.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/8.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/9.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/10.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/11.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/12.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/13.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/14.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/15.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/16.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/17.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/18.jpg" alt="AIGC工作流">
+          <img src="images/AIGC工作流/19.jpg" alt="AIGC工作流">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section divider -->
+  <div class="section-divider">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,60 C200,0 600,120 1000,40 L1200,80 L1200,120 L0,120 Z" fill="var(--color-bg)"/></svg>
+  </div>
+
+  <!-- Projects -->
+  <section class="section" id="projects">
+    <div class="section-header reveal" data-reveal="fade-up">
+      <h2>项目实践</h2>
+      <p>从调研到落地的完整项目经历</p>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal-card">
+        <p class="period">2022.03 - 2022.06</p>
+        <h3>卷烟厂巡检机器人项目</h3>
+        <p>参与卷烟厂巡检场景调研，分析人工巡检痛点，梳理巡检业务流程。拆解机器人巡检任务，竞品分析，对比现有巡检机器人功能与应用场景。负责跨部门协同，业务沟通需求与进度，推进信息同步。</p>
+      </div>
+
+      <div class="project-card reveal-card">
+        <p class="period">2022.10 - 2023.03</p>
+        <h3>透明物体浓度测量计</h3>
+        <p>针对化工、医药等应用场景，开展透明液体浓度测量需求调研，分析现有仪器在操作复杂、精度不足等问题，梳理测量业务逻辑。基于全反射原理构建产品核心测量方案，明确"折射率—浓度"计算路径。负责产品外观与结构设计，在满足光学精度与传感布局的约束下优化整体形态与交互体验，提升产品可用性与产品化程度。</p>
+      </div>
+
+      <div class="project-card reveal-card">
+        <p class="period">2023.10 - 2024.02</p>
+        <h3>智能化妆镜产品设计</h3>
+        <p>针对女性日常美妆场景开展用户调研，分析传统化妆镜痛点。梳理用户使用流程，构建核心使用场景，提炼产品功能需求。参与竞品分析（主流智能化妆镜品牌），明确差异化方向（智能光源调节 + 收纳一体化 + 便携设计）。负责外观与结构设计，完成建模与原型优化，负责设计基础交互逻辑，提升使用体验。</p>
+      </div>
+
+      <div class="project-card reveal-card">
+        <p class="period">2025.03 - 2025.07</p>
+        <h3>工业设计本科生课程助教</h3>
+        <p>协助课程教师进行工业设计课程教学组织与内容准备，引入AIGC工作流辅助设计教学，探索从概念生成到方案表达的应用流程。总结并输出AIGC在设计流程中的使用方法，提升学生设计效率。协调教师与学生之间的沟通，跟进课程进度与作业完成情况，保障教学顺利进行。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section divider -->
+  <div class="section-divider">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,60 C300,120 900,0 1200,60 L1200,120 L0,120 Z" fill="var(--color-bg)"/></svg>
+  </div>
+
+  <!-- Certificates Infinite Canvas -->
+  <section class="section" id="certificates">
+    <div class="section-header reveal" data-reveal="fade-up">
+      <h2>获奖证书</h2>
+      <p>拖拽平移 · 滚轮缩放 · 自由浏览</p>
+    </div>
+    <div class="canvas-wrapper reveal" data-reveal="fade-up" data-delay="100">
+      <div class="canvas-controls">
+        <button class="canvas-btn" data-action="zoom-in" aria-label="放大">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <span class="canvas-zoom-label" id="zoomLabel">100%</span>
+        <button class="canvas-btn" data-action="zoom-out" aria-label="缩小">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button class="canvas-btn" data-action="zoom-reset" aria-label="重置">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
+      <div class="canvas-container" id="canvasContainer">
+        <div class="canvas-surface" id="canvasSurface">
+          <!-- Grid background via CSS -->
+          <div class="canvas-grid"></div>
+
+          <!-- Certificate items -->
+          <div class="cert-item" style="left:60px;top:40px;">
+            <img src="images/获奖证书/1.jpg" alt="蓝桥杯 AIGC图片 全国一等奖" style="width:248px;height:auto;">
+          </div>
+
+          <div class="cert-item" style="left:380px;top:40px;">
+            <img src="images/获奖证书/2.jpg" alt="蓝桥杯 AIGC视频 全国一等奖" style="width:248px;height:auto;">
+          </div>
+
+          <div class="cert-item" style="left:700px;top:40px;">
+            <img src="images/获奖证书/3.jpg" alt="中国好创意 全国三等奖" style="width:119px;height:auto;">
+          </div>
+
+          <div class="cert-item" style="left:60px;top:340px;">
+            <img src="images/获奖证书/4.jpg" alt="三维数字化创新设计 湖北赛区一等奖" style="width:119px;height:auto;">
+          </div>
+
+          <div class="cert-item" style="left:380px;top:340px;">
+            <img src="images/获奖证书/5.jpg" alt="AIGC创新赛 华中赛区一等奖" style="width:119px;height:auto;">
+          </div>
+
+          <div class="cert-item" style="left:700px;top:340px;">
+            <img src="images/获奖证书/6.jpg" alt="数字艺术设计大赛 湖北赛区二等奖" style="width:350px;height:auto;">
+          </div>
+
+          <div class="cert-item" style="left:220px;top:640px;">
+            <img src="images/获奖证书/7.jpg" alt="华灿奖 赛区赛三等奖" style="width:119px;height:auto;">
+          </div>
+
+          <div class="cert-item" style="left:540px;top:640px;">
+            <img src="images/获奖证书/8.jpg" alt="数字媒体科技作品 湖北赛区三等奖" style="width:349px;height:auto;">
+          </div>
+
+          <div class="cert-item" style="left:900px;top:640px;">
+            <img src="images/获奖证书/9.jpg" alt="证书9" style="width:77px;height:auto;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section divider -->
+  <div class="section-divider">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,60 C300,120 900,0 1200,60 L1200,120 L0,120 Z" fill="var(--color-bg)"/></svg>
+  </div>
+
+  <!-- Contact -->
+  <section class="section contact-section" id="contact">
+    <div class="contact-page">
+      <h1 class="reveal" data-reveal="fade-up">联系方式</h1>
+      <p class="reveal" data-reveal="fade-up" data-delay="100">如需合作或了解更多信息，欢迎通过以下方式与我联系。</p>
+
+      <div class="contact-grid">
+        <div class="contact-item reveal-card copy-email" data-tilt>
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 4-10 8L2 4"/></svg>
+          </div>
+          <div>
+            <p class="contact-label">邮箱</p>
+            <p class="contact-value">18723777508y@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="contact-item reveal-card" data-tilt>
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <div>
+            <p class="contact-label">手机</p>
+            <p class="contact-value">18723777508</p>
+          </div>
+        </div>
+
+        <div class="contact-item reveal-card" data-tilt>
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <p class="contact-label">籍贯</p>
+            <p class="contact-value">重庆</p>
+          </div>
+        </div>
+
+        <div class="contact-item reveal-card" data-tilt>
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
+          </div>
+          <div>
+            <p class="contact-label">求职意向</p>
+            <p class="contact-value">工业设计师 / CMF设计师 / UI设计师 / AIGC设计师</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-cta reveal" data-reveal="fade-up" data-delay="200" style="margin-top:var(--spacing-xl);text-align:center;">
+        <p style="color:var(--color-text-secondary);margin-bottom:var(--spacing-sm);">目前硕士在读（2024.09 - 至今），欢迎联系合作交流。</p>
+        <button class="btn btn-primary" id="copyEmail"><span>发送邮件</span></button>
+        <div class="toast" id="toast">已复制邮件地址，期待交流~</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <button class="lightbox-prev" id="lightboxPrev">&lsaquo;</button>
+    <button class="lightbox-next" id="lightboxNext">&rsaquo;</button>
+    <img src="" alt="" class="lightbox-img" id="lightboxImg">
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+    <p class="lightbox-counter" id="lightboxCounter"></p>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Zhuocheng Yan. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
